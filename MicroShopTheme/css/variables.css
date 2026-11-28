@@ -1,0 +1,60 @@
+:root {
+	/* Brand colors — matched to Micro Sync Pro's admin palette. */
+	--ms-navy: #0d1f4d;
+	--ms-navy-dark: #081534;
+	--ms-red: #e0002a;
+	--ms-red-light: #ff3b5c;
+	--ms-red-dark: #a3001e;
+
+	/* Semantic colors. */
+	--ms-success: #1a9e55;
+	--ms-success-bg: #eafaf1;
+	--ms-warning: #dba617;
+	--ms-warning-bg: #fef8e8;
+	--ms-danger: #d63638;
+	--ms-danger-bg: #fcf0f1;
+	--ms-info: #2271b1;
+
+	/* Neutrals. */
+	--ms-bg: #f6f7fb;
+	--ms-surface: #ffffff;
+	--ms-border: #e4e7ee;
+	--ms-border-strong: #d4d9e3;
+	--ms-text: #1c2338;
+	--ms-text-muted: #6b7489;
+	--ms-text-soft: #9aa1b4;
+
+	/* Typography. */
+	--ms-font: 'Vazirmatn', Tahoma, sans-serif;
+	--ms-fs-xs: 0.8rem;
+	--ms-fs-sm: 0.9rem;
+	--ms-fs-base: 1rem;
+	--ms-fs-md: 1.125rem;
+	--ms-fs-lg: 1.375rem;
+	--ms-fs-xl: 1.75rem;
+	--ms-fs-2xl: 2.25rem;
+	--ms-fs-3xl: 3rem;
+
+	/* Spacing scale. */
+	--ms-space-1: 4px;
+	--ms-space-2: 8px;
+	--ms-space-3: 12px;
+	--ms-space-4: 16px;
+	--ms-space-5: 24px;
+	--ms-space-6: 32px;
+	--ms-space-7: 48px;
+	--ms-space-8: 64px;
+
+	/* Shape & motion. */
+	--ms-radius-sm: 6px;
+	--ms-radius: 12px;
+	--ms-radius-lg: 20px;
+	--ms-radius-pill: 999px;
+	--ms-shadow-sm: 0 2px 8px rgba(13, 31, 77, 0.06);
+	--ms-shadow: 0 8px 24px rgba(13, 31, 77, 0.10);
+	--ms-shadow-lg: 0 20px 48px rgba(13, 31, 77, 0.16);
+	--ms-transition: 180ms ease;
+
+	--ms-container: 1240px;
+	--ms-header-h: 76px;
+}

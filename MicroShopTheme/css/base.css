@@ -1,0 +1,139 @@
+/* Base / reset — RTL-first (this theme targets Persian sites only). */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+	margin: 0;
+	direction: rtl;
+	text-align: right;
+	font-family: var(--ms-font);
+	font-size: var(--ms-fs-base);
+	line-height: 1.8;
+	color: var(--ms-text);
+	background: var(--ms-bg);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+img, svg, video { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+h1, h2, h3, h4, h5, h6 {
+	margin: 0 0 var(--ms-space-3);
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--ms-text);
+}
+
+h1 { font-size: var(--ms-fs-2xl); }
+h2 { font-size: var(--ms-fs-xl); }
+h3 { font-size: var(--ms-fs-lg); }
+h4 { font-size: var(--ms-fs-md); }
+
+p { margin: 0 0 var(--ms-space-4); color: var(--ms-text-muted); }
+
+button, input, select, textarea {
+	font-family: inherit;
+	font-size: inherit;
+	color: inherit;
+}
+
+input, select, textarea {
+	width: 100%;
+	padding: 11px var(--ms-space-4);
+	border: 1.5px solid var(--ms-border-strong);
+	border-radius: var(--ms-radius-sm);
+	background: var(--ms-surface);
+	transition: border-color var(--ms-transition), box-shadow var(--ms-transition);
+}
+
+input:focus, select:focus, textarea:focus {
+	outline: none;
+	border-color: var(--ms-red);
+	box-shadow: 0 0 0 3px rgba(224, 0, 42, 0.12);
+}
+
+label { display: inline-block; margin-bottom: var(--ms-space-2); font-weight: 500; font-size: var(--ms-fs-sm); }
+
+hr { border: none; border-top: 1px solid var(--ms-border); margin: var(--ms-space-6) 0; }
+
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px; height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+	border: 0; padding: 0; margin: -1px;
+}
+
+.screen-reader-text:focus {
+	position: fixed !important;
+	top: var(--ms-space-3); right: var(--ms-space-3);
+	width: auto; height: auto;
+	clip: auto;
+	background: var(--ms-surface);
+	color: var(--ms-text);
+	padding: var(--ms-space-3) var(--ms-space-4);
+	border-radius: var(--ms-radius-sm);
+	box-shadow: var(--ms-shadow);
+	z-index: 100000;
+}
+
+:focus-visible {
+	outline: 2px solid var(--ms-red);
+	outline-offset: 2px;
+}
+
+::selection { background: var(--ms-red); color: #fff; }
+
+/* Generic button look, reused by WooCommerce buttons via components.css */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--ms-space-2);
+	padding: 12px var(--ms-space-5);
+	border-radius: var(--ms-radius-pill);
+	font-weight: 600;
+	font-size: var(--ms-fs-sm);
+	border: 1.5px solid transparent;
+	cursor: pointer;
+	transition: transform var(--ms-transition), box-shadow var(--ms-transition), background var(--ms-transition), color var(--ms-transition), border-color var(--ms-transition);
+	white-space: nowrap;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+	background: var(--ms-red);
+	color: #fff;
+	box-shadow: 0 8px 20px rgba(224, 0, 42, 0.28);
+}
+.btn-primary:hover { background: var(--ms-red-dark); color: #fff; }
+
+.btn-outline {
+	background: transparent;
+	border-color: var(--ms-border-strong);
+	color: var(--ms-text);
+}
+.btn-outline:hover { border-color: var(--ms-red); color: var(--ms-red); }
+
+.btn-ghost-light {
+	background: rgba(255,255,255,0.12);
+	border-color: rgba(255,255,255,0.3);
+	color: #fff;
+}
+.btn-ghost-light:hover { background: rgba(255,255,255,0.22); }
+
+.btn-block { width: 100%; }
+.btn-sm { padding: 8px var(--ms-space-4); font-size: var(--ms-fs-xs); }
+.btn[disabled], .btn.disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
