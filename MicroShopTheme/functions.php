@@ -123,10 +123,25 @@ function microshop_assets() {
 	wp_enqueue_style( 'microshop-base', MICROSHOP_URI . '/css/base.css', array( 'microshop-variables' ), MICROSHOP_VERSION );
 	wp_enqueue_style( 'microshop-layout', MICROSHOP_URI . '/css/layout.css', array( 'microshop-base' ), MICROSHOP_VERSION );
 	wp_enqueue_style( 'microshop-components', MICROSHOP_URI . '/css/components.css', array( 'microshop-layout' ), MICROSHOP_VERSION );
+	if ( is_front_page() ) {
+		wp_enqueue_style( 'microshop-home', MICROSHOP_URI . '/css/home.css', array( 'microshop-components' ), MICROSHOP_VERSION );
+	}
 	wp_enqueue_style( 'microshop-style', get_stylesheet_uri(), array( 'microshop-components' ), MICROSHOP_VERSION );
 
 	if ( class_exists( 'WooCommerce' ) ) {
 		wp_enqueue_style( 'microshop-woocommerce', MICROSHOP_URI . '/css/woocommerce.css', array( 'microshop-components' ), MICROSHOP_VERSION );
+	}
+
+	// Accent color from the Customizer, with derived hover/light shades.
+	$accent = sanitize_hex_color( (string) get_theme_mod( 'microshop_accent', '#e0002a' ) );
+	if ( $accent && '#e0002a' !== strtolower( $accent ) ) {
+		if ( 4 === strlen( $accent ) ) {
+			$accent = '#' . $accent[1] . $accent[1] . $accent[2] . $accent[2] . $accent[3] . $accent[3];
+		}
+		$rgb  = sscanf( $accent, '#%02x%02x%02x' );
+		$dark = sprintf( '#%02x%02x%02x', (int) ( $rgb[0] * 0.78 ), (int) ( $rgb[1] * 0.78 ), (int) ( $rgb[2] * 0.78 ) );
+		$lite = sprintf( '#%02x%02x%02x', min( 255, (int) ( $rgb[0] + ( 255 - $rgb[0] ) * 0.25 ) ), min( 255, (int) ( $rgb[1] + ( 255 - $rgb[1] ) * 0.25 ) ), min( 255, (int) ( $rgb[2] + ( 255 - $rgb[2] ) * 0.25 ) ) );
+		wp_add_inline_style( 'microshop-variables', ':root{--ms-red:' . $accent . ';--ms-red-dark:' . $dark . ';--ms-red-light:' . $lite . ';}' );
 	}
 
 	wp_enqueue_script( 'microshop-main', MICROSHOP_URI . '/js/main.js', array(), MICROSHOP_VERSION, true );
@@ -259,3 +274,14 @@ function microshop_editor_assets() {
 	add_editor_style( array( 'fonts/vazirmatn.css', 'css/variables.css', 'css/editor-style.css' ) );
 }
 add_action( 'after_setup_theme', 'microshop_editor_assets' );
+
+/**
+ * Placeholder for products without a photo: the theme's own image, so cards never show a broken
+ * picture (for example right after importing products from a CSV file without images).
+ *
+ * @return string
+ */
+function microshop_placeholder_image() {
+	return MICROSHOP_URI . '/images/placeholder.svg';
+}
+add_filter( 'woocommerce_placeholder_img_src', 'microshop_placeholder_image' );

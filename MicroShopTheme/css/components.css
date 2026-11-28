@@ -77,8 +77,8 @@
 }
 .product-card:hover { box-shadow: var(--ms-shadow); transform: translateY(-3px); border-color: var(--ms-border-strong); }
 
-.product-card-media { position: relative; aspect-ratio: 1 / 1; background: var(--ms-bg); overflow: hidden; }
-.product-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 320ms ease; }
+.product-card-media { position: relative; aspect-ratio: 1 / 1; background: #fff; overflow: hidden; border-bottom: 1px solid var(--ms-border); }
+.product-card-media img { width: 100%; height: 100%; object-fit: contain; padding: var(--ms-space-3); transition: transform 320ms ease; }
 .product-card:hover .product-card-media img { transform: scale(1.06); }
 .product-card-media .no-image { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--ms-text-soft); font-size: 42px; }
 
@@ -322,3 +322,6 @@
 .live-price .price { display: flex; flex-direction: column; align-items: flex-end; gap: 0; }
 @media (max-width: 782px) { .live-price { font-size: var(--ms-fs-xs); max-width: 58%; } }
 .live-name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
+
+/* Products without a photo use the theme placeholder (images/placeholder.svg). */
+.product-card-media img.woocommerce-placeholder { object-fit: cover; padding: 0; opacity: .9; }

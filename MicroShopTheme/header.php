@@ -83,7 +83,51 @@ $phone = microshop_mod( 'microshop_phone' );
 
 		<nav id="primary-nav" class="primary-nav-wrap" aria-label="<?php esc_attr_e( 'منوی اصلی', 'micro-shop' ); ?>">
 			<button class="mobile-nav-close" type="button" aria-label="<?php esc_attr_e( 'بستن منو', 'micro-shop' ); ?>">&times;</button>
-			<div class="container">
+			<div class="container nav-row">
+				<?php $tree = microshop_category_tree(); ?>
+				<?php if ( ! empty( $tree ) ) : ?>
+					<div class="mega-wrap">
+						<button class="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-panel">
+							<span class="dashicons dashicons-menu-alt3" aria-hidden="true"></span>
+							<?php esc_html_e( 'دسته‌بندی کالاها', 'micro-shop' ); ?>
+						</button>
+						<div id="mega-panel" class="mega-panel">
+							<ul class="mega-tabs" role="tablist">
+								<?php foreach ( $tree as $i => $node ) : ?>
+									<li>
+										<a class="mega-parent<?php echo 0 === $i ? ' is-active' : ''; ?>" href="<?php echo esc_url( get_term_link( $node['term'] ) ); ?>" data-pane="mega-pane-<?php echo (int) $i; ?>">
+											<?php echo esc_html( $node['term']->name ); ?>
+											<span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
+										</a>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+							<div class="mega-content">
+								<?php foreach ( $tree as $i => $node ) : ?>
+									<div id="mega-pane-<?php echo (int) $i; ?>" class="mega-pane<?php echo 0 === $i ? ' is-active' : ''; ?>">
+										<a class="mega-all" href="<?php echo esc_url( get_term_link( $node['term'] ) ); ?>">
+											<?php
+											/* translators: %s: category name */
+											echo esc_html( sprintf( __( 'مشاهده همه‌ی %s', 'micro-shop' ), $node['term']->name ) );
+											?>
+											&larr;
+										</a>
+										<?php if ( ! empty( $node['children'] ) ) : ?>
+											<ul class="mega-children">
+												<?php foreach ( $node['children'] as $child ) : ?>
+													<li><a href="<?php echo esc_url( get_term_link( $child ) ); ?>"><?php echo esc_html( $child->name ); ?></a></li>
+												<?php endforeach; ?>
+											</ul>
+										<?php else : ?>
+											<p class="mega-empty"><?php esc_html_e( 'برای دیدن محصولات، «مشاهده همه» را بزنید.', 'micro-shop' ); ?></p>
+										<?php endif; ?>
+									</div>
+								<?php endforeach; ?>
+							</div>
+						</div>
+					</div>
+				<?php endif; ?>
+
 				<?php
 				wp_nav_menu(
 					array(
@@ -94,6 +138,26 @@ $phone = microshop_mod( 'microshop_phone' );
 					)
 				);
 				?>
+
+				<?php if ( ! empty( $tree ) ) : ?>
+					<div class="mobile-cats">
+						<p class="mobile-cats-title"><?php esc_html_e( 'دسته‌بندی کالاها', 'micro-shop' ); ?></p>
+						<ul>
+							<?php foreach ( $tree as $node ) : ?>
+								<li class="<?php echo empty( $node['children'] ) ? '' : 'has-kids'; ?>">
+									<a href="<?php echo esc_url( get_term_link( $node['term'] ) ); ?>"><?php echo esc_html( $node['term']->name ); ?></a>
+									<?php if ( ! empty( $node['children'] ) ) : ?>
+										<ul>
+											<?php foreach ( $node['children'] as $child ) : ?>
+												<li><a href="<?php echo esc_url( get_term_link( $child ) ); ?>"><?php echo esc_html( $child->name ); ?></a></li>
+											<?php endforeach; ?>
+										</ul>
+									<?php endif; ?>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+				<?php endif; ?>
 			</div>
 		</nav>
 	</header>
