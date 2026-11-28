@@ -99,7 +99,7 @@ class Scheduler {
 		if ( ! get_option( 'msp_needs_schedule_sync' ) ) {
 			return;
 		}
-		if ( function_exists( 'as_schedule_recurring_action' ) && ! did_action( 'action_scheduler_init' ) ) {
+		if ( function_exists( 'as_schedule_recurring_action' ) && ! JobQueue::action_scheduler_ready() ) {
 			return; // Wait for Action Scheduler.
 		}
 		delete_option( 'msp_needs_schedule_sync' );
@@ -166,7 +166,7 @@ class Scheduler {
 	 */
 	public function unschedule_source( int $source_id ): void {
 		$args = array( $source_id );
-		if ( function_exists( 'as_unschedule_all_actions' ) && did_action( 'action_scheduler_init' ) ) {
+		if ( function_exists( 'as_unschedule_all_actions' ) && JobQueue::action_scheduler_ready() ) {
 			as_unschedule_all_actions( self::HOOK_SOURCE, $args, JobQueue::GROUP );
 		}
 		wp_clear_scheduled_hook( self::HOOK_SOURCE, $args );
@@ -188,7 +188,7 @@ class Scheduler {
 	 * @param array<int> $args Args.
 	 */
 	private function next( string $hook, array $args ): int {
-		if ( function_exists( 'as_next_scheduled_action' ) && did_action( 'action_scheduler_init' ) ) {
+		if ( function_exists( 'as_next_scheduled_action' ) && JobQueue::action_scheduler_ready() ) {
 			$t = as_next_scheduled_action( $hook, $args, JobQueue::GROUP );
 			if ( is_int( $t ) && $t > 0 ) {
 				return $t;

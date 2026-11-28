@@ -54,8 +54,24 @@ class JobQueue {
 		 */
 		return (bool) apply_filters(
 			'micro_sync_pro_use_action_scheduler',
-			function_exists( 'as_enqueue_async_action' ) && function_exists( 'as_has_scheduled_action' ) && did_action( 'action_scheduler_init' ) > 0
+			self::action_scheduler_ready()
 		);
+	}
+
+	/**
+	 * Whether Action Scheduler is loaded and its data store is ready.
+	 *
+	 * Action Scheduler 3.5+ fires "action_scheduler_init"; older versions bundled with
+	 * WooCommerce 7.x do not, so ActionScheduler::is_initialized() is checked as well.
+	 */
+	public static function action_scheduler_ready(): bool {
+		if ( ! function_exists( 'as_enqueue_async_action' ) || ! function_exists( 'as_has_scheduled_action' ) ) {
+			return false;
+		}
+		if ( did_action( 'action_scheduler_init' ) > 0 ) {
+			return true;
+		}
+		return class_exists( 'ActionScheduler' ) && method_exists( 'ActionScheduler', 'is_initialized' ) && \ActionScheduler::is_initialized();
 	}
 
 	/**

@@ -25,8 +25,12 @@ class CompatibilityTest extends TestCase {
 		$hpos     = FeaturesUtil::get_compatible_plugins_for_feature( 'custom_order_tables' );
 		$this->assertContains( $basename, $hpos['compatible'] );
 		$this->assertNotContains( $basename, $hpos['incompatible'] );
-		$blocks = FeaturesUtil::get_compatible_plugins_for_feature( 'cart_checkout_blocks' );
-		$this->assertContains( $basename, $blocks['compatible'] );
+		// The cart/checkout blocks feature flag only exists in WooCommerce 8.3+.
+		$features = wc_get_container()->get( \Automattic\WooCommerce\Internal\Features\FeaturesController::class )->get_features( true );
+		if ( isset( $features['cart_checkout_blocks'] ) ) {
+			$blocks = FeaturesUtil::get_compatible_plugins_for_feature( 'cart_checkout_blocks' );
+			$this->assertContains( $basename, $blocks['compatible'] );
+		}
 	}
 
 	public function test_hpos_mode_matches_environment_and_products_still_sync(): void {

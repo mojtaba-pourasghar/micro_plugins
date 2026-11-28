@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!-- Legacy matrix (WordPress 6.0-6.x / WooCommerce 7.x on PHP 8.2+): those old versions emit PHP 8.2+
+     deprecation notices from their own code. Deprecations are not converted here; warnings,
+     notices and errors still fail the run. The default phpunit.xml.dist stays fully strict. -->
+<phpunit
+	bootstrap="tests/bootstrap.php"
+	backupGlobals="false"
+	colors="true"
+	beStrictAboutTestsThatDoNotTestAnything="true"
+	convertErrorsToExceptions="true"
+	convertNoticesToExceptions="true"
+	convertWarningsToExceptions="true"
+	convertDeprecationsToExceptions="false"
+	failOnWarning="true"
+	failOnRisky="true"
+	>
+	<testsuites>
+		<testsuite name="unit">
+			<directory suffix="Test.php">./tests/unit</directory>
+		</testsuite>
+		<testsuite name="integration">
+			<directory suffix="Test.php">./tests/integration</directory>
+		</testsuite>
+	</testsuites>
+	<coverage includeUncoveredFiles="true">
+		<include>
+			<directory suffix=".php">./src</directory>
+		</include>
+	</coverage>
+</phpunit>

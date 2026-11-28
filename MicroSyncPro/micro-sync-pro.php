@@ -4,7 +4,7 @@
  * Plugin URI:        https://example.com/micro-sync-pro
  * Description:       Professional WooCommerce product price and inventory synchronization from CSV, XLSX, and remote data sources.
  * Version:           1.0.0
- * Requires at least: 6.5
+ * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Micro Studio
  * License:           GPL-2.0-or-later
@@ -12,8 +12,8 @@
  * Text Domain:       micro-sync-pro
  * Domain Path:       /languages
  * Requires Plugins:  woocommerce
- * WC requires at least: 8.5
- * WC tested up to:   11.3
+ * WC requires at least: 7.1
+ * WC tested up to:   11.3.1
  *
  * @package MicroStudio\MicroSyncPro
  */
@@ -25,7 +25,7 @@ define( 'MSP_FILE', __FILE__ );
 define( 'MSP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MSP_URL', plugin_dir_url( __FILE__ ) );
 define( 'MSP_MIN_PHP', '7.4' );
-define( 'MSP_MIN_WC', '8.5' );
+define( 'MSP_MIN_WC', '7.1' );
 
 if ( version_compare( PHP_VERSION, MSP_MIN_PHP, '<' ) ) {
 	add_action(
