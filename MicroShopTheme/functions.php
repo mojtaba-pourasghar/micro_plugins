@@ -252,47 +252,9 @@ function microshop_loop_columns() {
 }
 add_filter( 'loop_shop_columns', 'microshop_loop_columns' );
 
-require MICROSHOP_DIR . '/inc/license-env.php';
 require MICROSHOP_DIR . '/inc/template-tags.php';
 require MICROSHOP_DIR . '/inc/customizer.php';
 require MICROSHOP_DIR . '/inc/woocommerce-hooks.php';
-
-// ------------------------------------------------------------------------------------------------
-// RTL-Theme license loader. THIS FILE (the loader) IS NOT SENT FOR PROTECTION.
-// Encoded files are included only when this server can run them (ionCube Loader present and a PHP
-// version the encoder targeted); otherwise the theme runs in basic mode and shows an admin notice.
-// ------------------------------------------------------------------------------------------------
-microshop_license_state(
-	microshop_license_check(
-		array(
-			MICROSHOP_DIR . '/RTL_License_4b8bfd99e03b418c.php',
-			MICROSHOP_DIR . '/inc/pro.php',
-			MICROSHOP_DIR . '/template-parts/pro-home.php',
-		)
-	)
-);
-
-if ( '' === microshop_license_state()['code'] ) {
-	$rtlLicenseFilePath = __DIR__ . DIRECTORY_SEPARATOR . 'RTL_License_4b8bfd99e03b418c.php'; // phpcs:ignore WordPress.NamingConventions.ValidVariableName
-
-	if ( is_file( $rtlLicenseFilePath ) ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName
-		require_once $rtlLicenseFilePath; // phpcs:ignore WordPress.NamingConventions.ValidVariableName
-	}
-
-	// Licensed features and the license check (protected file).
-	require_once __DIR__ . '/inc/pro.php';
-}
-
-if ( ! function_exists( 'microshop_pro_active' ) ) {
-	/**
-	 * Basic mode: the protected file was not loaded, so no license can be active.
-	 *
-	 * @return bool
-	 */
-	function microshop_pro_active() {
-		return false;
-	}
-}
 
 /**
  * Pingback header.

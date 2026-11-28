@@ -16,9 +16,11 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: micro-sync-pro.php
+#: micro-sync-pro.php:77
 #: src/Admin/Admin.php:52
 #: src/Admin/Admin.php:71
 #: src/Dependencies.php:45
+#: src/Plugin.php:158
 #: views/dashboard.php:21
 msgid "Micro Sync Pro"
 msgstr "میکرو سینک پرو"
@@ -2129,3 +2131,21 @@ msgstr "پیش‌نمایش چیزی برای تغییر پیدا نکرد."
 #, php-format
 msgid "Rollback of %1$d products: %2$d reverted, %3$d skipped, %4$d failed."
 msgstr "بازگردانی %1$d محصول: %2$d بازگردانده‌شده، %3$d ردشده، %4$d ناموفق."
+
+#: src/LicenseEnvironment.php:70
+msgid "Micro Sync Pro needs the ionCube Loader PHP extension to verify its license. Ask your host to enable ionCube Loader for your PHP version. The plugin is inactive until then."
+msgstr "میکرو سینک پرو برای بررسی لایسنس به افزونه ionCube Loader در PHP نیاز دارد. از پشتیبانی هاست بخواهید ionCube Loader را برای نسخه PHP شما فعال کند. تا آن زمان افزونه غیرفعال است."
+
+#. translators: 1: supported PHP versions, e.g. "7.4, 8.1, 8.2", 2: current PHP version.
+#: src/LicenseEnvironment.php:75
+#, php-format
+msgid "The protected files of Micro Sync Pro run only on PHP %1$s, but this site uses PHP %2$s. Change the PHP version of the site (for example in cPanel → Select PHP Version) to one of the supported versions. The plugin is inactive until then."
+msgstr "فایل‌های محافظت‌شده میکرو سینک پرو فقط روی PHP %1$s اجرا می‌شوند، ولی سایت شما از PHP %2$s استفاده می‌کند. نسخه PHP سایت را (مثلاً از cPanel ← Select PHP Version) به یکی از نسخه‌های پشتیبانی‌شده تغییر دهید. تا آن زمان افزونه غیرفعال است."
+
+#: src/Plugin.php:154
+msgid "The Micro Sync Pro license file is missing. Reinstall the plugin from the original package. The plugin is inactive until then."
+msgstr "فایل لایسنس میکرو سینک پرو پیدا نشد. افزونه را از بسته اصلی دوباره نصب کنید. تا آن زمان افزونه غیرفعال است."
+
+#: src/Plugin.php:156
+msgid "The Micro Sync Pro license is not active. Activate your license from your Rtl-Theme account to use the plugin."
+msgstr "لایسنس میکرو سینک پرو فعال نیست. برای استفاده از افزونه، لایسنس خود را از حساب کاربری راست‌چین فعال کنید."

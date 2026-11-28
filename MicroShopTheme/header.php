@@ -84,7 +84,7 @@ $phone = microshop_mod( 'microshop_phone' );
 		<nav id="primary-nav" class="primary-nav-wrap" aria-label="<?php esc_attr_e( 'منوی اصلی', 'micro-shop' ); ?>">
 			<button class="mobile-nav-close" type="button" aria-label="<?php esc_attr_e( 'بستن منو', 'micro-shop' ); ?>">&times;</button>
 			<div class="container nav-row">
-				<?php $tree = microshop_pro_active() ? microshop_category_tree() : array(); ?>
+				<?php $tree = microshop_category_tree(); ?>
 				<?php if ( ! empty( $tree ) ) : ?>
 					<div class="mega-wrap">
 						<button class="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-panel">
